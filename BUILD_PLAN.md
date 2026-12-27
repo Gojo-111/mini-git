@@ -61,7 +61,9 @@ flowchart LR
 folder from anywhere inside a project.
 
 **What I learned:**
-_Fill in when done._
+Git finds your repo by walking up the folders until it sees `.git`. Mine does the same
+with `.minigit`. That's all it takes to make commands work from any subfolder. Also, an
+empty repo is just a few small files and folders.
 
 ---
 
@@ -91,7 +93,10 @@ Git does.
 zlib in practice, what "atomic write" actually means.
 
 **What I learned:**
-_Fill in when done._
+A file's name in Git is the hash of what's inside it. So two files with the same content
+are only saved once. The hard part of SHA-1 is the padding at the end. That's why I test
+sizes like 55, 56 and 64 bytes. And to save a file safely, you write a temp file first,
+then rename it.
 
 ---
 
@@ -120,7 +125,9 @@ _Fill in when done._
 metadata, walking folders in Rust.
 
 **What I learned:**
-_Fill in when done._
+The staging area is just a sorted list of files with their hashes. Making my own format
+meant deciding what every byte is for. A checksum at the end is a cheap way to notice a
+broken file.
 
 ---
 
@@ -151,7 +158,9 @@ _Fill in when done._
 really inside a commit, how cheap commits are.
 
 **What I learned:**
-_Fill in when done._
+A commit is a short text file. It points to one tree and to the commit before it. Files
+that didn't change are reused, so commits are cheap. The weird part is sorting: a folder
+sorts as if its name ends with `/`. Get that wrong and the hashes don't match Git.
 
 ---
 
@@ -173,7 +182,9 @@ _Fill in when done._
 timestamp into a calendar date without a library.
 
 **What I learned:**
-_Fill in when done._
+History is a linked list. You start at the last commit and keep following the parent.
+Dates were harder than they look because of leap years. It gets easier if you pretend the
+year starts in March, so the leap day comes last.
 
 ---
 
@@ -197,7 +208,10 @@ _Fill in when done._
 timestamps are a shortcut you can't fully trust.
 
 **What I learned:**
-_Fill in when done._
+`status` compares three things: the last commit, the staging area and my folder. It
+checks file size and time first, so it doesn't hash everything. But that shortcut can be
+wrong if a file changes right when the index is saved. In that case you have to hash the
+file.
 
 ---
 
@@ -221,7 +235,9 @@ _Fill in when done._
 **What I'll learn:** that a branch is just a 41-byte file. Seriously.
 
 **What I learned:**
-_Fill in when done._
+A branch is a tiny file with one commit hash in it. Making a branch just means writing
+that file. Deleting one doesn't delete the commits, so I print the old hash in case I want
+it back.
 
 ---
 
@@ -252,7 +268,9 @@ This is the scariest milestone, so it gets the most tests.
 that can be safely redone after a crash.
 
 **What I learned:**
-_Fill in when done._
+Check everything first, then change files. If one file isn't safe, nothing gets touched.
+HEAD is updated last, so a crash in the middle doesn't lose anything. You can just run the
+same checkout again and it finishes.
 
 ---
 
@@ -278,7 +296,9 @@ _Fill in when done._
 understand least going in.
 
 **What I learned:**
-_Fill in when done._
+Myers looks for the fewest edits that turn one file into the other. It tries 0 edits, then
+1, then 2, until it gets to the end. Then it walks backwards to find the path it took. A
+good way to test a diff is to run it through `patch` and see if you get the new file back.
 
 ---
 
@@ -307,7 +327,10 @@ commit's tree must match what real Git has for the same files.
 **What I'll learn:** the difference between "it works in my tests" and "I trust it".
 
 **What I learned:**
-_Fill in when done._
+It's not enough to test that things work. I also had to break things on purpose: flip a
+byte, cut a file short, stop a checkout halfway. Using real Git to check my repos helped
+too, because it doesn't share my bugs. Passing tests is a good start, but trust comes from
+using it.
 
 ---
 
